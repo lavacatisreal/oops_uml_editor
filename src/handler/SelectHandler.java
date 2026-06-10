@@ -1,6 +1,5 @@
 package handler;
 
-import java.awt.Point;
 import java.awt.Rectangle;
 import java.awt.event.MouseEvent;
 
@@ -58,10 +57,9 @@ public class SelectHandler implements Handler {
 			resizePortIndex = portHit.getPortIndex();
 			resizing = true;
 
-			Point[] ports = resizeTarget.getPorts();
-			int oppositeIndex = (resizePortIndex + ports.length / 2) % ports.length;
-			anchorX = ports[oppositeIndex].x;
-			anchorY = ports[oppositeIndex].y;
+			int oppositeIndex = resizeTarget.getAnchorIndex(resizePortIndex);
+			anchorX = resizeTarget.getPort(oppositeIndex).getX();
+			anchorY = resizeTarget.getPort(oppositeIndex).getY();
 			return;
 		}
 

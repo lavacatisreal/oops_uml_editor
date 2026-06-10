@@ -2,7 +2,6 @@ package model;
 
 import java.awt.Color;
 import java.awt.Graphics;
-import java.awt.Point;
 import java.awt.Rectangle;
 
 public class OvalObject extends BasicObject {
@@ -14,11 +13,11 @@ public class OvalObject extends BasicObject {
 	@Override
 	public void updatePorts() {
 		int x = getX(), y = getY(), w = getWidth(), h = getHeight();
-		setPorts(new Point[] {
-				new Point(x + w / 2, y),
-				new Point(x, y + h / 2),
-				new Point(x + w / 2, y + h),
-				new Point(x + w, y + h / 2)
+		setPorts(new Port[] {
+				new Port(0, x + w / 2, y),
+				new Port(1, x, y + h / 2),
+				new Port(2, x + w / 2, y + h),
+				new Port(3, x + w, y + h / 2)
 		});
 	}
 

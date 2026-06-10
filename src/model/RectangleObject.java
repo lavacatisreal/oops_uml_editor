@@ -2,7 +2,6 @@ package model;
 
 import java.awt.Color;
 import java.awt.Graphics;
-import java.awt.Point;
 import java.awt.Rectangle;
 
 public class RectangleObject extends BasicObject {
@@ -14,15 +13,15 @@ public class RectangleObject extends BasicObject {
 	@Override
 	public void updatePorts() {
 		int x = getX(), y = getY(), w = getWidth(), h = getHeight();
-		setPorts(new Point[] {
-				new Point(x, y),
-				new Point(x, y + h / 2),
-				new Point(x, y + h),
-				new Point(x + w / 2, y + h),
-				new Point(x + w, y + h),
-				new Point(x + w, y + h / 2),
-				new Point(x + w, y),
-				new Point(x + w / 2, y)
+		setPorts(new Port[] {
+				new Port(0, x, y),
+				new Port(1, x, y + h / 2),
+				new Port(2, x, y + h),
+				new Port(3, x + w / 2, y + h),
+				new Port(4, x + w, y + h),
+				new Port(5, x + w, y + h / 2),
+				new Port(6, x + w, y),
+				new Port(7, x + w / 2, y)
 		});
 	}
 
