@@ -1,10 +1,9 @@
 package model;
 
 import java.awt.Color;
-import java.awt.FontMetrics;
 import java.awt.Graphics;
-import java.awt.Rectangle;
 import java.awt.Point;
+import java.awt.Rectangle;
 
 public class RectangleObject extends BasicObject {
 
@@ -14,43 +13,27 @@ public class RectangleObject extends BasicObject {
 
 	@Override
 	public void updatePorts() {
-		int x=getX(), y=getY(), w=getWidth(), h=getHeight();
+		int x = getX(), y = getY(), w = getWidth(), h = getHeight();
 		setPorts(new Point[] {
 				new Point(x, y),
-				new Point(x, y + h/2),
+				new Point(x, y + h / 2),
 				new Point(x, y + h),
-				new Point(x + w/2, y + h),
+				new Point(x + w / 2, y + h),
 				new Point(x + w, y + h),
-				new Point(x + w, y + h/2),
+				new Point(x + w, y + h / 2),
 				new Point(x + w, y),
-				new Point(x + w/2, y)
+				new Point(x + w / 2, y)
 		});
 	}
 
 	@Override
 	public void draw(Graphics g) {
-		// 用 fillColor 填滿整個矩形
-	    g.setColor(getFillColor());
-	    g.fillRect(getX(), getY(), getWidth(), getHeight());
+		g.setColor(getFillColor());
+		g.fillRect(getX(), getY(), getWidth(), getHeight());
 
-	    // 黑色邊框
-	    g.setColor(Color.BLACK);
-	    g.drawRect(getX(), getY(), getWidth(), getHeight());
-		
-		//檢查是否有 label 需要繪製
-		String label = getLabelName();
-		if (label != null && !label.isEmpty()) {
-			//計算置中位置
-			FontMetrics fm = g.getFontMetrics();
-			int tw = fm.stringWidth(label);   // 文字寬度
-			int th = fm.getHeight();          // 文字高度
-			int cx = getX() + getWidth() / 2; // 物件中心 x
-			int cy = getY() + getHeight() / 2;// 物件中心 y
-			
-			// 黑色文字
-			g.setColor(Color.BLACK);
-			g.drawString(label, cx - tw/2, cy - th/2 + fm.getAscent());
-		}
+		g.setColor(Color.BLACK);
+		g.drawRect(getX(), getY(), getWidth(), getHeight());
+		drawCenteredLabel(g);
 	}
 
 	@Override
@@ -65,13 +48,11 @@ public class RectangleObject extends BasicObject {
 
 	@Override
 	protected boolean affectsHorizontal(int portIndex) {
-	    // port 0/1/2（左側）、4/5/6（右側）影響水平
-	    return portIndex != 3 && portIndex != 7;
+		return portIndex != 3 && portIndex != 7;
 	}
 
 	@Override
 	protected boolean affectsVertical(int portIndex) {
-	    // port 0/2/3（上下）、4/6/7 影響垂直
-	    return portIndex != 1 && portIndex != 5;
+		return portIndex != 1 && portIndex != 5;
 	}
 }

@@ -9,7 +9,6 @@ import java.awt.Stroke;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import java.awt.event.MouseMotionListener;
-import java.util.List;
 
 import javax.swing.JPanel;
 
@@ -119,10 +118,7 @@ public class CanvasPanel extends JPanel implements MouseListener, MouseMotionLis
 	
 	public void setHandler(Handler h) {
 		// 切換 handler 前，清除所有 hover 狀態
-	    List<UMLObject> list = model.getAll();
-	    for (UMLObject obj : list) {
-	        obj.setHovered(false);
-	    }
+	    model.clearHover();
 		currentHandler = h;
 		repaint();
 	}

@@ -1,5 +1,6 @@
 package model;
 import java.awt.Color;
+import java.awt.FontMetrics;
 import java.awt.Graphics;
 import java.awt.Rectangle;
 import java.awt.Point;
@@ -46,6 +47,22 @@ public abstract class BasicObject extends UMLObject {
 		g.setColor(original);
 	}
 	//以固定 anchor 點計算 resize 後的新位置與尺寸
+	protected void drawCenteredLabel(Graphics g) {
+		String label = getLabelName();
+		if (label == null || label.isEmpty()) return;
+
+		FontMetrics fm = g.getFontMetrics();
+		int textWidth = fm.stringWidth(label);
+		int textHeight = fm.getHeight();
+		int centerX = getX() + getWidth() / 2;
+		int centerY = getY() + getHeight() / 2;
+
+		Color original = g.getColor();
+		g.setColor(Color.BLACK);
+		g.drawString(label, centerX - textWidth / 2, centerY - textHeight / 2 + fm.getAscent());
+		g.setColor(original);
+	}
+
 	public void resizeByAnchor(int anchorX, int anchorY, int mouseX, int mouseY, int portIndex) {
 		final int MIN_SIZE = 20;
 		
