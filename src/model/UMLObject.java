@@ -27,18 +27,13 @@ public abstract class UMLObject {
 	public abstract boolean contains(int x, int y);
 	public abstract Rectangle getBounds();
 
-	public void updatePorts() {}
-
-	public int getPortAt(int x, int y) {
-		return -1;
-	}
-
 	public void move(int dx, int dy) {
 		setX(dx + getX());
 		setY(dy + getY());
+		onMoved();
 	}
 
-	public void resize(int portIndex, int dx, int dy) {}
+	protected void onMoved() {}
 
 	public int getX() { return x; }
 	public int getY() { return y; }

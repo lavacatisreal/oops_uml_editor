@@ -69,11 +69,11 @@ public class UMLModel {
 		List<UMLObject> list = getAll();
 		for (int i = list.size() - 1; i >= 0; i--) {
 			UMLObject obj = list.get(i);
-			if (obj instanceof BasicObject) {
-				BasicObject bo = (BasicObject) obj;
-				int portIndex = bo.getPortAt(x, y);
+			if (obj instanceof PortConnectable && obj instanceof BasicObject) {
+				PortConnectable connectable = (PortConnectable) obj;
+				int portIndex = connectable.getPortAt(x, y);
 				if (portIndex != -1) {
-					return new PortHit(bo, portIndex);
+					return new PortHit((BasicObject) obj, portIndex);
 				}
 			}
 		}

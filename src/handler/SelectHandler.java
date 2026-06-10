@@ -100,7 +100,6 @@ public class SelectHandler implements Handler {
 	public void mouseDragged(MouseEvent e) {
 		if (resizing) {
 			resizeTarget.resizeByAnchor(anchorX, anchorY, e.getX(), e.getY(), resizePortIndex);
-			resizeTarget.updatePorts();
 			lastX = e.getX();
 			lastY = e.getY();
 			canvasPanel.repaint();
@@ -115,7 +114,6 @@ public class SelectHandler implements Handler {
 			int dx = e.getX() - lastX;
 			int dy = e.getY() - lastY;
 			selected.move(dx, dy);
-			selected.updatePorts();
 			lastX = e.getX();
 			lastY = e.getY();
 			canvasPanel.repaint();

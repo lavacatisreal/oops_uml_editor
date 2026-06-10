@@ -6,7 +6,7 @@ import java.awt.Graphics;
 import java.awt.Point;
 import java.awt.Rectangle;
 
-public abstract class BasicObject extends UMLObject {
+public abstract class BasicObject extends UMLObject implements Resizable {
 	private Port[] ports;
 
 	public BasicObject(int x, int y, int width, int height) {
@@ -17,6 +17,7 @@ public abstract class BasicObject extends UMLObject {
 	public abstract void draw(Graphics g);
 	public abstract boolean contains(int x, int y);
 	public abstract Rectangle getBounds();
+	@Override
 	public abstract void updatePorts();
 
 	public Point[] getPorts() {
@@ -105,10 +106,17 @@ public abstract class BasicObject extends UMLObject {
 		setY(newY);
 		setWidth(newW);
 		setHeight(newH);
+		updatePorts();
 	}
 
+	@Override
 	public int getAnchorIndex(int portIndex) {
 		return (portIndex + getPortCount() / 2) % getPortCount();
+	}
+
+	@Override
+	protected void onMoved() {
+		updatePorts();
 	}
 
 	protected abstract boolean affectsHorizontal(int portIndex);
