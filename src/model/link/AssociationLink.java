@@ -1,0 +1,20 @@
+package model.link;
+
+import java.awt.Graphics;
+
+import model.BasicObject;
+
+public class AssociationLink extends LinkObject {
+	
+	public AssociationLink(BasicObject sourceObject, int sourcePortIndex,
+			BasicObject targetObject, int targetPortIndex) {
+		super(sourceObject, sourcePortIndex, targetObject, targetPortIndex);
+	}
+	
+	@Override
+	protected void drawArrow(Graphics g, int x1, int y1, int x2, int y2, 
+			int leftX, int leftY, int rightX, int rightY) {
+		g.drawLine(x2, y2, leftX, leftY);
+		g.drawLine(x2, y2, rightX, rightY);
+	}
+}

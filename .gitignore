@@ -1,0 +1,17 @@
+/out/
+/bin/
+*.class
+
+# Eclipse project files, keep if you use Eclipse
+# .classpath
+# .project
+# .settings/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Archives
+*.zip
