@@ -13,12 +13,17 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import model.BasicObject;
+import model.UMLObject;
 
 public class LabelDialog extends JDialog {
-	private BasicObject target;
+	private UMLObject target;
 	private Color currentColor;
 
 	public LabelDialog(Frame parent, BasicObject target) {
+		this(parent, (UMLObject) target);
+	}
+
+	public LabelDialog(Frame parent, UMLObject target) {
 		super(parent, "Customize Label Style", true);
 		this.target = target;
 		this.currentColor = target.getFillColor();

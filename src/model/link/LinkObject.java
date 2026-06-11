@@ -31,6 +31,11 @@ public abstract class LinkObject extends UMLObject {
 	public int getTargetPortIndex() { return targetPortIndex; }
 
 	@Override
+	public boolean isLink() {
+		return true;
+	}
+
+	@Override
 	public void draw(Graphics g) {
 		Port sourcePort = sourceObject.getPort(sourcePortIndex);
 		Port targetPort = targetObject.getPort(targetPortIndex);

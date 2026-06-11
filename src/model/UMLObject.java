@@ -27,6 +27,20 @@ public abstract class UMLObject {
 	public abstract boolean contains(int x, int y);
 	public abstract Rectangle getBounds();
 
+	public boolean isLink() {
+		return false;
+	}
+
+	public boolean isGroup() {
+		return false;
+	}
+
+	public boolean isLabelEditable() {
+		return false;
+	}
+
+	public void drawPorts(Graphics g) {}
+
 	public void move(int dx, int dy) {
 		setX(dx + getX());
 		setY(dy + getY());

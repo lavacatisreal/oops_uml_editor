@@ -6,8 +6,6 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import model.link.LinkObject;
-
 public class UMLModel {
 	private ArrayList<UMLObject> objects;
 
@@ -58,7 +56,7 @@ public class UMLModel {
 		List<UMLObject> list = getAll();
 		for (int i = list.size() - 1; i >= 0; i--) {
 			UMLObject obj = list.get(i);
-			if (!(obj instanceof LinkObject) && obj.contains(x, y)) {
+			if (!obj.isLink() && obj.contains(x, y)) {
 				return obj;
 			}
 		}
@@ -116,7 +114,7 @@ public class UMLModel {
 	public void groupSelected() {
 		List<UMLObject> selectedList = new ArrayList<>();
 		for (UMLObject obj : objects) {
-			if (obj.isSelected() && !(obj instanceof LinkObject)) {
+			if (obj.isSelected() && !obj.isLink()) {
 				selectedList.add(obj);
 			}
 		}
@@ -138,7 +136,7 @@ public class UMLModel {
 		int totalSelected = 0;
 		for (UMLObject obj : objects) {
 			if (obj.isSelected()) {
-				if (obj instanceof CompositeObject) {
+				if (obj.isGroup()) {
 					composite = (CompositeObject) obj;
 				}
 				totalSelected += 1;

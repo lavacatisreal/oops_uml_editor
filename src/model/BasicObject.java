@@ -20,6 +20,11 @@ public abstract class BasicObject extends UMLObject implements Resizable {
 	@Override
 	public abstract void updatePorts();
 
+	@Override
+	public boolean isLabelEditable() {
+		return true;
+	}
+
 	public Point[] getPorts() {
 		Point[] positions = new Point[ports.length];
 		for (int i = 0; i < ports.length; i++) {
@@ -49,6 +54,7 @@ public abstract class BasicObject extends UMLObject implements Resizable {
 		return -1;
 	}
 
+	@Override
 	public void drawPorts(Graphics g) {
 		Color original = g.getColor();
 		for (Port port : ports) {

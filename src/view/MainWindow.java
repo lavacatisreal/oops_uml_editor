@@ -19,7 +19,6 @@ import handler.CreateGeneralizationHandler;
 import handler.CreateOvalHandler;
 import handler.CreateRectHandler;
 import handler.SelectHandler;
-import model.BasicObject;
 import model.UMLModel;
 import model.UMLObject;
 
@@ -121,8 +120,8 @@ public class MainWindow extends JFrame {
 
 		labelItem.addActionListener(e -> {
 			for (UMLObject obj : model.getSelectedObjects()) {
-				if (obj instanceof BasicObject) {
-					new LabelDialog(this, (BasicObject) obj);
+				if (obj.isLabelEditable()) {
+					new LabelDialog(this, obj);
 					canvasPanel.repaint();
 					break;
 				}

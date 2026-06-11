@@ -21,6 +21,11 @@ public class CompositeObject extends UMLObject {
 	}
 
 	@Override
+	public boolean isGroup() {
+		return true;
+	}
+
+	@Override
 	public void draw(Graphics g) {
 		for (UMLObject child : children) {
 			child.draw(g);
