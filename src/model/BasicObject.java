@@ -6,7 +6,7 @@ import java.awt.Graphics;
 import java.awt.Point;
 import java.awt.Rectangle;
 
-public abstract class BasicObject extends UMLObject implements Resizable {
+public abstract class BasicObject extends UMLObject implements Resizable, LinkEndpoint {
 	private Port[] ports;
 
 	public BasicObject(int x, int y, int width, int height) {

@@ -1,7 +1,7 @@
 
 package handler;
 
-import model.BasicObject;
+import model.LinkEndpoint;
 import model.UMLModel;
 import model.link.AssociationLink;
 import model.link.LinkObject;
@@ -14,8 +14,8 @@ public class CreateAssociationHandler extends CreateLinkHandler {
     }
 
     @Override
-    protected LinkObject createLink(BasicObject source, int sourcePort,
-                                     BasicObject target, int targetPort) {
+    protected LinkObject createLink(LinkEndpoint source, int sourcePort,
+                                     LinkEndpoint target, int targetPort) {
         return new AssociationLink(source, sourcePort, target, targetPort);
     }
 }

@@ -5,17 +5,18 @@ import java.awt.Rectangle;
 import java.awt.geom.Line2D;
 
 import model.BasicObject;
+import model.LinkEndpoint;
 import model.Port;
 import model.UMLObject;
 
 public abstract class LinkObject extends UMLObject {
-	private BasicObject sourceObject;
+	private LinkEndpoint sourceObject;
 	private int sourcePortIndex;
-	private BasicObject targetObject;
+	private LinkEndpoint targetObject;
 	private int targetPortIndex;
 
-	public LinkObject(BasicObject sourceObject, int sourcePortIndex,
-			BasicObject targetObject, int targetPortIndex) {
+	public LinkObject(LinkEndpoint sourceObject, int sourcePortIndex,
+			LinkEndpoint targetObject, int targetPortIndex) {
 		super(0, 0, 0, 0);
 		this.sourceObject = sourceObject;
 		this.sourcePortIndex = sourcePortIndex;
@@ -25,9 +26,11 @@ public abstract class LinkObject extends UMLObject {
 
 	protected abstract void drawArrow(Graphics g, int x1, int y1, int x2, int y2, int leftX, int leftY, int rightX, int rightY);
 
-	public BasicObject getSourceObject() { return sourceObject; }
+	public LinkEndpoint getSourceEndpoint() { return sourceObject; }
+	public BasicObject getSourceObject() { return (BasicObject) sourceObject; }
 	public int getSourcePortIndex() { return sourcePortIndex; }
-	public BasicObject getTargetObject() { return targetObject; }
+	public LinkEndpoint getTargetEndpoint() { return targetObject; }
+	public BasicObject getTargetObject() { return (BasicObject) targetObject; }
 	public int getTargetPortIndex() { return targetPortIndex; }
 
 	@Override

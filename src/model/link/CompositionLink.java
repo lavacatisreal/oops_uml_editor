@@ -2,12 +2,12 @@ package model.link;
 
 import java.awt.Graphics;
 
-import model.BasicObject;
+import model.LinkEndpoint;
 
 public class CompositionLink extends LinkObject {
 
-	public CompositionLink(BasicObject sourceObject, int sourcePortIndex, 
-			BasicObject targetObject, int targetPortIndex) {
+	public CompositionLink(LinkEndpoint sourceObject, int sourcePortIndex, 
+			LinkEndpoint targetObject, int targetPortIndex) {
 		super(sourceObject, sourcePortIndex, targetObject, targetPortIndex);
 	}
 

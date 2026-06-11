@@ -1,6 +1,6 @@
 package handler;
 
-import model.BasicObject;
+import model.LinkEndpoint;
 import model.UMLModel;
 import model.link.GeneralizationLink;
 import model.link.LinkObject;
@@ -13,8 +13,8 @@ public class CreateGeneralizationHandler extends CreateLinkHandler {
     }
 
     @Override
-    protected LinkObject createLink(BasicObject source, int sourcePort,
-                                     BasicObject target, int targetPort) {
+    protected LinkObject createLink(LinkEndpoint source, int sourcePort,
+                                     LinkEndpoint target, int targetPort) {
         return new GeneralizationLink(source, sourcePort, target, targetPort);
     }
 }

@@ -1,6 +1,6 @@
 package handler;
 
-import model.BasicObject;
+import model.LinkEndpoint;
 import model.UMLModel;
 import model.link.CompositionLink;
 import model.link.LinkObject;
@@ -15,8 +15,8 @@ public class CreateCompositionHandler extends CreateLinkHandler {
     }
 
     @Override
-    protected LinkObject createLink(BasicObject source, int sourcePort,
-                                     BasicObject target, int targetPort) {
+    protected LinkObject createLink(LinkEndpoint source, int sourcePort,
+                                     LinkEndpoint target, int targetPort) {
         return new CompositionLink(source, sourcePort, target, targetPort);
     }
 }

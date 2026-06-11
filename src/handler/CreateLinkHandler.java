@@ -2,7 +2,7 @@ package handler;
 
 import java.awt.event.MouseEvent;
 
-import model.BasicObject;
+import model.LinkEndpoint;
 import model.UMLModel;
 import model.UMLModel.PortHit;
 import model.link.LinkObject;
@@ -13,7 +13,7 @@ public abstract class CreateLinkHandler implements Handler {
 	protected UMLModel model;
 	protected CanvasPanel canvasPanel;
 
-	private BasicObject sourceObject;
+	private LinkEndpoint sourceObject;
 	private int sourcePortIndex = -1;
 
 	public CreateLinkHandler(UMLModel model, CanvasPanel canvasPanel) {
@@ -22,8 +22,8 @@ public abstract class CreateLinkHandler implements Handler {
 	}
 
 	protected abstract LinkObject createLink(
-			BasicObject source, int sourcePort,
-			BasicObject target, int targetPort
+			LinkEndpoint source, int sourcePort,
+			LinkEndpoint target, int targetPort
 	);
 
 	@Override
@@ -33,7 +33,7 @@ public abstract class CreateLinkHandler implements Handler {
 
 		PortHit hit = model.findTopPortAt(e.getX(), e.getY());
 		if (hit != null) {
-			sourceObject = hit.getObject();
+			sourceObject = hit.getEndpoint();
 			sourcePortIndex = hit.getPortIndex();
 		}
 	}
@@ -43,8 +43,8 @@ public abstract class CreateLinkHandler implements Handler {
 		if (sourceObject == null) return;
 
 		PortHit hit = model.findTopPortAt(e.getX(), e.getY());
-		if (hit != null && hit.getObject() != sourceObject) {
-			LinkObject link = createLink(sourceObject, sourcePortIndex, hit.getObject(), hit.getPortIndex());
+		if (hit != null && hit.getEndpoint() != sourceObject) {
+			LinkObject link = createLink(sourceObject, sourcePortIndex, hit.getEndpoint(), hit.getPortIndex());
 			model.add(link);
 			canvasPanel.repaint();
 		}

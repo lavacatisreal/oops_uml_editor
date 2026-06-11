@@ -10,16 +10,20 @@ public class UMLModel {
 	private ArrayList<UMLObject> objects;
 
 	public static class PortHit {
-		private BasicObject object;
+		private LinkEndpoint endpoint;
 		private int portIndex;
 
-		public PortHit(BasicObject object, int portIndex) {
-			this.object = object;
+		public PortHit(LinkEndpoint endpoint, int portIndex) {
+			this.endpoint = endpoint;
 			this.portIndex = portIndex;
 		}
 
+		public LinkEndpoint getEndpoint() {
+			return endpoint;
+		}
+
 		public BasicObject getObject() {
-			return object;
+			return (BasicObject) endpoint;
 		}
 
 		public int getPortIndex() {
@@ -67,11 +71,11 @@ public class UMLModel {
 		List<UMLObject> list = getAll();
 		for (int i = list.size() - 1; i >= 0; i--) {
 			UMLObject obj = list.get(i);
-			if (obj instanceof PortConnectable && obj instanceof BasicObject) {
-				PortConnectable connectable = (PortConnectable) obj;
-				int portIndex = connectable.getPortAt(x, y);
+			if (obj instanceof LinkEndpoint) {
+				LinkEndpoint endpoint = (LinkEndpoint) obj;
+				int portIndex = endpoint.getPortAt(x, y);
 				if (portIndex != -1) {
-					return new PortHit((BasicObject) obj, portIndex);
+					return new PortHit(endpoint, portIndex);
 				}
 			}
 		}

@@ -2,11 +2,11 @@ package model.link;
 
 import java.awt.Graphics;
 
-import model.BasicObject;
+import model.LinkEndpoint;
 
 public class GeneralizationLink extends LinkObject {
-	public GeneralizationLink(BasicObject sourceObject, int sourcePortIndex, 
-			BasicObject targetObject, int targetPortIndex) {
+	public GeneralizationLink(LinkEndpoint sourceObject, int sourcePortIndex, 
+			LinkEndpoint targetObject, int targetPortIndex) {
 		super(sourceObject, sourcePortIndex, targetObject, targetPortIndex);
 		
 	}

@@ -1,9 +1,15 @@
 import java.awt.Graphics2D;
+import java.awt.Graphics;
+import java.awt.Rectangle;
+import java.awt.event.MouseEvent;
 import java.awt.image.BufferedImage;
 import java.util.Arrays;
 
+import handler.CreateAssociationHandler;
 import model.CompositeObject;
+import model.LinkEndpoint;
 import model.OvalObject;
+import model.Port;
 import model.RectangleObject;
 import model.UMLModel;
 import model.UMLObject;
@@ -17,6 +23,9 @@ public class OORefactorImpactTest {
 
 		testSemanticMethods();
 		testFindTopNonLinkObjectIgnoresLinks();
+		testFindTopPortAtUsesLinkEndpoint();
+		testLinkObjectUsesLinkEndpoint();
+		testCreateLinkHandlerUsesLinkEndpoint();
 		testGroupSelectedUsesSemanticLinkAndGroupChecks();
 		testCanvasPaintCallsDrawPortsPolymorphically();
 
@@ -47,6 +56,55 @@ public class OORefactorImpactTest {
 
 		check(model.findTopObjectAt(150, 30) == link, "plain hit test should find the link");
 		check(model.findTopNonLinkObjectAt(150, 30) == null, "non-link hit test should ignore links");
+	}
+
+	private static void testFindTopPortAtUsesLinkEndpoint() {
+		FakeEndpoint endpoint = new FakeEndpoint(40, 40);
+		UMLModel model = new UMLModel();
+		model.add(endpoint);
+
+		UMLModel.PortHit hit = model.findTopPortAt(40, 40);
+		check(hit != null, "findTopPortAt should find LinkEndpoint ports");
+		check(hit.getEndpoint() == endpoint, "PortHit should store the LinkEndpoint abstraction");
+		check(hit.getPortIndex() == 0, "PortHit should preserve the hit port index");
+	}
+
+	private static void testLinkObjectUsesLinkEndpoint() {
+		FakeEndpoint source = new FakeEndpoint(20, 20);
+		FakeEndpoint target = new FakeEndpoint(120, 20);
+		AssociationLink link = new AssociationLink(source, 0, target, 0);
+
+		BufferedImage image = new BufferedImage(160, 80, BufferedImage.TYPE_INT_ARGB);
+		Graphics2D graphics = image.createGraphics();
+		try {
+			link.draw(graphics);
+		} finally {
+			graphics.dispose();
+		}
+
+		check(link.getSourceEndpoint() == source, "link should expose source endpoint abstraction");
+		check(link.getTargetEndpoint() == target, "link should expose target endpoint abstraction");
+		check(link.contains(70, 20), "link should hit-test between non-BasicObject endpoints");
+		check(link.getBounds().equals(new Rectangle(20, 20, 100, 0)), "link bounds should use endpoint ports");
+	}
+
+	private static void testCreateLinkHandlerUsesLinkEndpoint() {
+		FakeEndpoint source = new FakeEndpoint(20, 20);
+		FakeEndpoint target = new FakeEndpoint(120, 20);
+
+		UMLModel model = new UMLModel();
+		model.add(source);
+		model.add(target);
+
+		CanvasPanel panel = new CanvasPanel(model);
+		CreateAssociationHandler handler = new CreateAssociationHandler(model, panel);
+		handler.mousePressed(mouseEvent(panel, MouseEvent.MOUSE_PRESSED, 20, 20));
+		handler.mouseReleased(mouseEvent(panel, MouseEvent.MOUSE_RELEASED, 120, 20));
+
+		LinkObject created = findLink(model);
+		check(created != null, "CreateLinkHandler should create a link between LinkEndpoint objects");
+		check(created.getSourceEndpoint() == source, "created link should keep source LinkEndpoint");
+		check(created.getTargetEndpoint() == target, "created link should keep target LinkEndpoint");
 	}
 
 	private static void testGroupSelectedUsesSemanticLinkAndGroupChecks() {
@@ -132,9 +190,54 @@ public class OORefactorImpactTest {
 		return null;
 	}
 
+	private static LinkObject findLink(UMLModel model) {
+		for (UMLObject obj : model.getAll()) {
+			if (obj instanceof LinkObject) {
+				return (LinkObject) obj;
+			}
+		}
+		return null;
+	}
+
+	private static MouseEvent mouseEvent(CanvasPanel panel, int id, int x, int y) {
+		return new MouseEvent(panel, id, System.currentTimeMillis(), 0, x, y, 1, false);
+	}
+
 	private static void check(boolean condition, String message) {
 		if (!condition) {
 			throw new AssertionError(message);
+		}
+	}
+
+	private static class FakeEndpoint extends UMLObject implements LinkEndpoint {
+		private Port port;
+
+		FakeEndpoint(int x, int y) {
+			super(x, y, 20, 20);
+			port = new Port(0, x, y);
+		}
+
+		@Override
+		public void draw(Graphics g) {}
+
+		@Override
+		public boolean contains(int x, int y) {
+			return getBounds().contains(x, y);
+		}
+
+		@Override
+		public Rectangle getBounds() {
+			return new Rectangle(getX() - 10, getY() - 10, getWidth(), getHeight());
+		}
+
+		@Override
+		public int getPortAt(int x, int y) {
+			return port.contains(x, y) ? port.getIndex() : -1;
+		}
+
+		@Override
+		public Port getPort(int index) {
+			return port;
 		}
 	}
 }

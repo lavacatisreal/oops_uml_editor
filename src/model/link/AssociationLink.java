@@ -2,12 +2,12 @@ package model.link;
 
 import java.awt.Graphics;
 
-import model.BasicObject;
+import model.LinkEndpoint;
 
 public class AssociationLink extends LinkObject {
 	
-	public AssociationLink(BasicObject sourceObject, int sourcePortIndex,
-			BasicObject targetObject, int targetPortIndex) {
+	public AssociationLink(LinkEndpoint sourceObject, int sourcePortIndex,
+			LinkEndpoint targetObject, int targetPortIndex) {
 		super(sourceObject, sourcePortIndex, targetObject, targetPortIndex);
 	}
 	
